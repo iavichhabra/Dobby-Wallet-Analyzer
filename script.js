@@ -140,7 +140,7 @@ async function sendMessage() {
     const data = await resp.json();
     let opinion = data?.choices?.[0]?.message?.content || "";
 
-    const fullHTML = `<b>Total Portfolio:</b> $${totalUSD.toFixed(2)}<br>${tableHTML}<br><b>Dobby's Opinion:</b> ${opinion}`;
+    const fullHTML = `<b>Total Portfolio:</b> $${totalUSD.toFixed(2)}<br>${tableHTML}<br><b>Dobby:</b> ${opinion}`;
     typeHTML(uniqueId, fullHTML, 15);
 
   } catch(err) {
@@ -162,3 +162,4 @@ document.getElementById("sendBtn").addEventListener("click", sendMessage);
 document.getElementById("userInput").addEventListener("keydown", (e) => {
   if (e.key === "Enter") sendMessage();
 });
+
